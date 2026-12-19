@@ -46,6 +46,16 @@
     const t = $('#toast'); t.textContent = msg; t.classList.add('show');
     clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('show'), ms || 3200);
   }
+  function fmtDate(v, withTime) {
+    if (!v) return '';
+    const str = String(v);
+    if (!/GMT|\d{4}-\d{2}-\d{2}T/.test(str)) return str;
+    const d = new Date(str.replace(/\s*\(.*\)$/, ''));
+    if (isNaN(d)) return str;
+    const p = n => String(n).padStart(2, '0');
+    const day = `${p(d.getDate())}/${p(d.getMonth() + 1)}/${d.getFullYear()}`;
+    return withTime && (d.getHours() || d.getMinutes()) ? `${day} ${p(d.getHours())}:${p(d.getMinutes())}` : day;
+  }
   function savePref() { store.set('tkb-pref', { mode: S.mode, lop: S.lop, gv: S.gv, khoi: S.khoi }); }
 
   /* ---------- dữ liệu ---------- */
@@ -79,8 +89,8 @@
     if (!S.ix.cls[S.lop]) S.lop = S.db.classes[0].id;
     if (!S.gv) S.gv = S.db.teachers[0] ? S.db.teachers[0].id : '';
     const m = S.db.meta || {};
-    $('#term').textContent = 'Thời khóa biểu ' + (m.term || '').replace(/^H/, 'h') + (m.from_date ? ', áp dụng từ ' + m.from_date : '');
-    $('#updated').textContent = m.updated ? 'Cập nhật: ' + m.updated : '';
+    $('#term').textContent = 'Thời khóa biểu ' + (m.term || '').replace(/^H/, 'h') + (m.from_date ? ', áp dụng từ ' + fmtDate(m.from_date) : '');
+    $('#updated').textContent = m.updated ? 'Cập nhật: ' + fmtDate(m.updated, true) : '';
     renderAll();
   }
   function reindex() {
