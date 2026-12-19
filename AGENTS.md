@@ -14,7 +14,7 @@ data/seed.json        dữ liệu mẫu HK II 2026-2027 (dùng để nạp vào 
 apps-script/Code.gs   máy chủ dữ liệu, dán vào Extensions > Apps Script của Google Sheet
 ```
 
-Không có bước build. Đẩy lên nhánh `main` là GitHub Pages tự cập nhật.
+Không có bước build. Đẩy lên nhánh `main` là GitHub Pages tự cập nhật. Khi sửa CSS/JS, tăng số `?v=` trong index.html để trình duyệt tải bản mới.
 
 ## Dữ liệu (Google Sheet)
 
