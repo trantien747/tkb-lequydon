@@ -95,7 +95,8 @@
     if (cached) setDB(cached);
     try {
       let db;
-      if (API) { db = await api('data'); $('#source').textContent = 'Dữ liệu: Google Sheet của trường'; }
+      if (API) db = await api('data');
+      if (API && db.classes && db.classes.length) $('#source').textContent = 'Dữ liệu: Google Sheet của trường';
       else {
         const r = await fetch('data/seed.json?t=' + Date.now()); db = await r.json();
         $('#source').textContent = 'Dữ liệu mẫu (chưa kết nối Google Sheet)';
