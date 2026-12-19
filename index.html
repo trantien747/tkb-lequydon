@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thời khóa biểu - Trường TH Lê Quý Đôn</title>
+<meta name="description" content="Thời khóa biểu học kỳ II năm học 2026 - 2027, Trường Tiểu học Lê Quý Đôn">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%234A2C8F'/%3E%3Cpath d='M9 6v20' stroke='%23D3263A' stroke-width='2'/%3E%3Cpath d='M13 11h11M13 16h11M13 21h8' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="school"><b>Trường Tiểu học Lê Quý Đôn</b><br><span id="term">Thời khóa biểu học kỳ II, năm học 2026 - 2027</span></div>
+    <div class="top-actions">
+      <button class="btn ghost" id="btnPrint" type="button">In</button>
+      <button class="btn" id="btnLogin" type="button">Đăng nhập</button>
+    </div>
+  </header>
+
+  <div class="adminbar" id="adminbar">
+    <span class="who" id="who"></span>
+    <button class="btn" id="btnEdit" type="button" aria-pressed="false">Bật sửa</button>
+    <button class="btn" id="btnCheck" type="button">Kiểm tra <span class="n" id="nIssues"></span></button>
+    <button class="btn ghost" id="btnUndo" type="button" disabled>Hoàn tác</button>
+    <button class="btn primary" id="btnSave" type="button" disabled>Lưu thay đổi <span class="n" id="nDirty"></span></button>
+    <button class="btn ghost" id="btnLog" type="button">Nhật ký</button>
+    <button class="btn ghost" id="btnPw" type="button">Đổi mật khẩu</button>
+    <button class="btn ghost" id="btnLogout" type="button">Đăng xuất</button>
+  </div>
+  <div class="issues" id="issues"></div>
+  <div class="banner" id="banner"></div>
+
+  <section class="picker" id="picker">
+    <div class="modes" role="group" aria-label="Xem theo">
+      <button type="button" data-mode="lop" aria-pressed="true">Lớp</button>
+      <button type="button" data-mode="gv" aria-pressed="false">Giáo viên</button>
+      <button type="button" data-mode="khoi" aria-pressed="false">Cả khối</button>
+    </div>
+    <button class="btn toggle-pick" id="togglePick" type="button">Đổi lựa chọn</button>
+    <div class="choices" id="choices"></div>
+  </section>
+
+  <main id="main"><div class="loading">Đang mở thời khóa biểu…</div></main>
+
+  <footer class="foot">
+    <span id="updated"></span>
+    <span id="source"></span>
+  </footer>
+</div>
+
+<dialog id="dlgLogin"><form class="dlg" method="dialog" id="formLogin">
+  <h2>Đăng nhập quản trị</h2>
+  <label for="lgUser">Tên đăng nhập</label>
+  <input id="lgUser" autocomplete="username" required>
+  <label for="lgPass">Mật khẩu</label>
+  <input id="lgPass" type="password" autocomplete="current-password" required>
+  <div class="err" id="lgErr"></div>
+  <div class="acts"><button class="btn ghost" value="cancel" formnovalidate>Đóng</button><button class="btn primary" id="lgGo" value="ok">Đăng nhập</button></div>
+</form></dialog>
+
+<dialog id="dlgPw"><form class="dlg" method="dialog" id="formPw">
+  <h2>Đổi mật khẩu</h2>
+  <label for="pwOld">Mật khẩu hiện tại</label>
+  <input id="pwOld" type="password" autocomplete="current-password" required>
+  <label for="pwNew">Mật khẩu mới (ít nhất 8 ký tự)</label>
+  <input id="pwNew" type="password" autocomplete="new-password" minlength="8" required>
+  <div class="err" id="pwErr"></div>
+  <div class="acts"><button class="btn ghost" value="cancel" formnovalidate>Đóng</button><button class="btn primary" value="ok">Đổi mật khẩu</button></div>
+</form></dialog>
+
+<dialog id="dlgCell"><div class="dlg">
+  <h2 id="cellTitle"></h2>
+  <p id="cellNow" style="margin:0;color:var(--chi-mo);font-size:14px"></p>
+  <ul class="opts" id="cellOpts"></ul>
+  <div class="acts">
+    <button class="btn" id="cellSwap" type="button">Đổi chỗ với tiết khác</button>
+    <button class="btn danger" id="cellClear" type="button">Để trống</button>
+    <button class="btn ghost" id="cellClose" type="button">Đóng</button>
+  </div>
+</div></dialog>
+
+<dialog id="dlgLog"><div class="dlg">
+  <h2>Nhật ký sửa</h2>
+  <ul class="opts log" id="logList"></ul>
+  <div class="acts"><button class="btn ghost" id="logClose" type="button">Đóng</button></div>
+</div></dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="config.js"></script>
+<script src="assets/rules.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
